@@ -41,13 +41,10 @@ jobs:
     name: Run Tests
     needs: changes
     if: startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.swift == 'true'
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-
-    - name: Select Xcode
-      run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
     - name: Run Tests
       run: |
@@ -62,13 +59,10 @@ jobs:
   build-arm64:
     name: Build (Apple Silicon)
     needs: test
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-
-    - name: Select Xcode
-      run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
     # Signing only for repo owner pushes (not PRs, not forks)
     - name: Detect codesigning configuration
@@ -237,13 +231,10 @@ jobs:
   build-x86_64:
     name: Build (Intel)
     needs: test
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-
-    - name: Select Xcode
-      run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
     - name: Detect codesigning configuration
       run: |
@@ -381,13 +372,10 @@ jobs:
   build-universal:
     name: Build (Universal)
     needs: test
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-
-    - name: Select Xcode
-      run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
     - name: Detect codesigning configuration
       run: |
@@ -526,7 +514,7 @@ jobs:
   release:
     name: Create Release
     needs: [build-arm64, build-x86_64, build-universal]
-    runs-on: macos-14
+    runs-on: macos-15
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write
