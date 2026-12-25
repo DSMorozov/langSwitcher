@@ -59,7 +59,7 @@ jobs:
   build-arm64:
     name: Build (Apple Silicon)
     needs: test
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -231,7 +231,7 @@ jobs:
   build-x86_64:
     name: Build (Intel)
     needs: test
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -372,7 +372,7 @@ jobs:
   build-universal:
     name: Build (Universal)
     needs: test
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
     - name: Checkout
       uses: actions/checkout@v4
